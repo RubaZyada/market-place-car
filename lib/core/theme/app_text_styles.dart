@@ -55,7 +55,7 @@ abstract final class AppTextStyles {
         fontFamily: fontFamily,
         fontSize: 22,
         height: 28 / 22,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w900,
         color: colorScheme.onSurface,
       ),
 
@@ -98,7 +98,7 @@ abstract final class AppTextStyles {
       // Input Regular 14 / 20
       bodySmall: TextStyle(
         fontFamily: fontFamily,
-        fontSize: 14,
+        fontSize: 12,
         height: 20 / 14,
         fontWeight: FontWeight.w400,
         color: colorScheme.onSurface,

@@ -3,7 +3,6 @@ import 'package:market_place_car/core/theme/context_extensions.dart';
 import 'app_colors.dart';
 import 'app_text_styles.dart';
 
-
 abstract final class AppTheme {
   static ThemeData get lightTheme {
     const colorScheme = ColorScheme.light(
@@ -77,15 +76,16 @@ abstract final class AppTheme {
       textTheme: textTheme,
 
       appBarTheme: AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: scaffoldBackgroundColor,
-        foregroundColor: colorScheme.onSurface,
-        titleTextStyle: textTheme.titleMedium,
-        iconTheme: IconThemeData(
-          color: colorScheme.onSurface,
+        foregroundColor: colorScheme.primary,
+        titleTextStyle: textTheme.titleMedium?.copyWith(
+          color: colorScheme.primary,
+          height: 1,
         ),
+        iconTheme: IconThemeData(color: colorScheme.primary, size: 20),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -96,12 +96,9 @@ abstract final class AppTheme {
           disabledForegroundColor: colorScheme.onSurface.withAlpha(90),
           elevation: 0,
           minimumSize: const Size(double.infinity, 52),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 14,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
           ),
           textStyle: textTheme.labelLarge,
         ),
@@ -112,13 +109,8 @@ abstract final class AppTheme {
           foregroundColor: colorScheme.primary,
           disabledForegroundColor: colorScheme.onSurface.withAlpha(90),
           minimumSize: const Size(double.infinity, 52),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 14,
-          ),
-          side: BorderSide(
-            color: colorScheme.primary,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          side: BorderSide(color: colorScheme.primary),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
@@ -130,10 +122,7 @@ abstract final class AppTheme {
         style: TextButton.styleFrom(
           foregroundColor: colorScheme.primary,
           disabledForegroundColor: colorScheme.onSurface.withAlpha(90),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8,
-            vertical: 4,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           textStyle: textTheme.labelMedium,
         ),
       ),
@@ -142,17 +131,16 @@ abstract final class AppTheme {
         color: colorScheme.surface,
         elevation: cardElevation,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
+        hoverColor:   colorScheme.surface,
         fillColor: colorScheme.surface,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
-          vertical: 14,
+          vertical: 18,
         ),
         hintStyle: textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurface.withAlpha(120),
@@ -160,40 +148,26 @@ abstract final class AppTheme {
         labelStyle: textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurface.withAlpha(180),
         ),
-        errorStyle: textTheme.bodySmall?.copyWith(
-          color: colorScheme.error,
-        ),
+        errorStyle: textTheme.bodySmall?.copyWith(color: colorScheme.error),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(
-            color: customColors.containerBorder,
-          ),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: customColors.containerBorder),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(
-            color: customColors.containerBorder,
-          ),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(
-            color: colorScheme.primary,
-            width: 1.5,
-          ),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(
-            color: colorScheme.error,
-          ),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: colorScheme.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(
-            color: colorScheme.error,
-            width: 1.5,
-          ),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: colorScheme.error, width: 1.5),
         ),
       ),
 
@@ -201,9 +175,7 @@ abstract final class AppTheme {
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
 
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
@@ -221,9 +193,7 @@ abstract final class AppTheme {
         thickness: 1,
       ),
 
-      extensions: <ThemeExtension<dynamic>>[
-        customColors,
-      ],
+      extensions: <ThemeExtension<dynamic>>[customColors],
     );
   }
 }

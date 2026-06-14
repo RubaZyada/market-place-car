@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_single_quotes
 class Assets {
   Assets._();
-  
+
   /// Assets for assetsImagesForgetpas
   /// assets/images/forgetpas.png
   static const String assetsImagesForgetpas = "assets/images/forgetpas.png";
@@ -33,5 +33,8 @@ class Assets {
   /// Assets for assetsImagesSplash
   /// assets/images/Splash.png
   static const String assetsImagesSplash = "assets/images/Splash.png";
-}
 
+  static const String googleIcon = 'assets/icons/google.svg';
+  static const String facebookIcon = 'assets/icons/facebook.svg';
+  static const String appleIcon = 'assets/icons/apple.svg';
+}

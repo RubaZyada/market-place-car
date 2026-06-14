@@ -109,7 +109,7 @@ abstract final class AppColors {
   static const Color surfaceLight = white;
   static const Color onSurfaceLight = primary100;
 
-  static const Color backgroundLight = Color(0xFFF5F5F5);
+  static const Color backgroundLight = Color.fromARGB(255, 247, 247, 248);
 
   static const Color errorLight = warning100;
   static const Color onErrorLight = white;
